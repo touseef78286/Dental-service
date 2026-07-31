@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { Button } from '@components/ui/button';
+import { BookCta } from '@components/public/book-cta';
 import { Card } from '@components/ui/card';
 import { Grid } from '@components/ui/grid';
 import { Heading } from '@components/ui/heading';
@@ -50,6 +49,8 @@ export const metadata: Metadata = {
     images: ['/images/og/services.jpg'],
   },
 };
+
+export const revalidate = 3600;
 
 const serviceIcons: Record<string, React.ReactNode> = {
   'family-dentistry': <ShieldCheck className="h-5 w-5 text-brand" />,
@@ -118,11 +119,7 @@ export default async function ServicesPage() {
                 Reach out to schedule a private visit or ask about the best treatment path for your
                 smile.
               </Text>
-              <Link href="/book">
-                <Button variant="primary" className="mt-6">
-                  Book Appointment
-                </Button>
-              </Link>
+              <BookCta variant="primary" className="mt-6" />
             </Card>
           </div>
 
@@ -144,11 +141,12 @@ export default async function ServicesPage() {
                     <Clock3 className="h-4 w-4 text-brand" />
                     <span>Approx. {service.duration} min</span>
                   </div>
-                  <Link href={`/book?service=${service.slug}`} className="mt-4 block">
-                    <Button variant="outline" size="sm" className="w-full">
-                      Book This Service
-                    </Button>
-                  </Link>
+                  <BookCta
+                    serviceSlug={service.slug}
+                    variant="outline"
+                    size="sm"
+                    className="w-full"
+                  />
                 </Card>
               ))}
             </Grid>

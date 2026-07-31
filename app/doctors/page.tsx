@@ -43,6 +43,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 3600;
+
 function buildJsonLd(doctors: PublicDoctorDTO[]) {
   return {
     '@context': 'https://schema.org',

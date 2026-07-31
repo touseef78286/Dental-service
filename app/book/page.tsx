@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/book' },
 };
 
+export const revalidate = 3600;
+
 interface BookPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }

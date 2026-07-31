@@ -3,10 +3,10 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button } from '@components/ui/button';
 import { Container } from '@components/ui/container';
 import { MobileNavigation } from '@components/ui/mobile-navigation';
 import { Navbar } from '@components/ui/navbar';
+import { BookCta } from '@components/public/book-cta';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -32,11 +32,7 @@ export function SiteHeader() {
             }
             items={navItems}
             activeItem={pathname}
-            action={
-              <Link href="/book" passHref>
-                <Button variant="primary">Book Appointment</Button>
-              </Link>
-            }
+            action={<BookCta />}
             className="bg-transparent shadow-none"
           />
         </div>

@@ -1,5 +1,5 @@
 import { Badge } from '@components/ui/badge';
-import { Button } from '@components/ui/button';
+import { BookCta } from '@components/public/book-cta';
 import { Card } from '@components/ui/card';
 import { Grid } from '@components/ui/grid';
 import { Heading } from '@components/ui/heading';
@@ -192,9 +192,9 @@ export default function AboutPage() {
                   </Text>
                 </div>
               </div>
-              <Button variant="secondary" onClick={() => window.location.assign('/contact')}>
+              <BookCta variant="secondary" href="/contact">
                 Schedule a consultation
-              </Button>
+              </BookCta>
             </div>
           </Card>
         </div>

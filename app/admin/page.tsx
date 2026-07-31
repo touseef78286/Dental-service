@@ -16,6 +16,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+
 export default async function AdminDashboardPage() {
   // Single repository call returning all aggregated stats from live DB queries
   const stats = await getDashboardStats();

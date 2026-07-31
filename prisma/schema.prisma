@@ -1,0 +1,279 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL") // Required for Supabase: DIRECT_URL bypasses PgBouncer for migrations
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  DOCTOR
+  RECEPTIONIST
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED // Patient was seen
+  NO_SHOW // Patient booked but did not attend
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// User — Authentication & access control
+//
+// passwordHash is required for native JWT-based authentication.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  passwordHash        String
+  name                String
+  role                Role      @default(RECEPTIONIST)
+  isActive            Boolean   @default(true) // Soft deactivation — never hard-delete users
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  // Relations
+  doctorProfile       DoctorProfile?
+  appointmentsHandled Appointment[]              @relation("AssignedTo")
+  statusChanges       AppointmentStatusHistory[] @relation("ChangedBy")
+  contactsAssigned    ContactMessage[]           @relation("AssignedTo")
+  auditLogs           AuditLog[]
+
+  @@index([role])
+  @@index([isActive])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DoctorProfile — Clinic-facing doctor presentation data
+//
+// 1:1 extension of User. Only Role.DOCTOR users will have a DoctorProfile row.
+// Separates auth/access concerns (User) from display concerns (DoctorProfile).
+// Cascade-deletes when the parent User is deleted.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model DoctorProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialty         String?
+  bio               String?  @db.Text
+  image             String? // URL — never store binary blobs in Postgres
+  qualifications    String?
+  yearsOfExperience Int?
+  displayOrder      Int      @default(0) // Controls ordering on the /doctors page
+  isActive          Boolean  @default(true) // Soft deactivation for doctor listings
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([displayOrder])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DentalService
+// ─────────────────────────────────────────────────────────────────────────────
+
+model DentalService {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  description  String   @db.Text
+  duration     Int      @default(30) // minutes per appointment slot
+  price        Decimal? @db.Decimal(10, 2) // nullable — not all services have listed pricing
+  displayOrder Int      @default(0) // Controls ordering on the /services page
+  image        String? // URL to service illustration
+  isActive     Boolean  @default(true) // Soft deactivation — hides from booking
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  appointments Appointment[]
+
+  @@index([isActive])
+  @@index([displayOrder])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Appointment
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Appointment {
+  id                 String            @id @default(cuid())
+  appointmentNumber  String            @unique // Pattern: ADS-YYYY-XXXXX (5-digit seq)
+  // Patient info — guest booking model (no Patient table in MVP)
+  name               String
+  email              String
+  phone              String // Stored as 03XX-XXXXXXX (DEC-010)
+  // Service
+  serviceId          String
+  service            DentalService     @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  dateTime           DateTime // Stored as UTC (DEC-009)
+  notes              String?           @db.Text
+  status             AppointmentStatus @default(PENDING)
+  // Assignment
+  assignedToId       String?
+  assignedTo         User?             @relation("AssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+  // Cancellation audit
+  cancelledAt        DateTime?
+  cancellationReason String?
+  // Completion audit
+  completedAt        DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  statusHistory AppointmentStatusHistory[]
+
+  @@unique([serviceId, dateTime]) // DB-enforced double-booking guard (DEC-008)
+  @@index([email])
+  @@index([phone])
+  @@index([status])
+  @@index([dateTime])
+  @@index([assignedToId]) // Admin "assigned doctor" filter + doctor appointment counts
+  @@index([serviceId, dateTime, status]) // Composite — availability query hot path
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AppointmentSequence — Atomic per-year counter (DEC-008)
+//
+// Uses INSERT ... ON CONFLICT DO UPDATE ... RETURNING inside a transaction.
+// Never delete rows — the counter must survive across the full year.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AppointmentSequence {
+  year    Int @id
+  lastSeq Int @default(0)
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AppointmentStatusHistory — Immutable audit trail
+//
+// Append-only. One row per status transition. Never update or delete rows.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AppointmentStatusHistory {
+  id            String             @id @default(cuid())
+  appointmentId String
+  appointment   Appointment        @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  fromStatus    AppointmentStatus? // null for the initial PENDING entry
+  toStatus      AppointmentStatus
+  changedById   String? // null if changed by system/patient
+  changedBy     User?              @relation("ChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+  reason        String?
+  createdAt     DateTime           @default(now())
+
+  @@index([appointmentId])
+  @@index([appointmentId, createdAt]) // Status-history timeline sort
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ClinicSettings — Single row, singleton pattern (DEC-009)
+//
+// id is always "default". One source of truth for all business hour config.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ClinicSettings {
+  id           String   @id @default("default")
+  openTime     String   @default("09:00") // HH:MM in PKT local time
+  closeTime    String   @default("19:00") // HH:MM in PKT local time
+  slotDuration Int      @default(30) // minutes per booking slot
+  workingDays  String   @default("[1,2,3,4,6]") // JSON int[] — 0=Sun, 1=Mon … 6=Sat
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AuditLog — Tracks authentication events
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String // e.g., "LOGIN_SUCCESS", "LOGIN_FAILURE", "LOGOUT"
+  userId    String? // Nullable because a failed login might not map to a user ID if email is wrong
+  email     String? // Track the email attempted
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([email])
+  @@index([action])
+  @@index([createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ClinicHoliday — Replaces the holidays JSON string anti-pattern in ClinicSettings
+//
+// Each closed date is a first-class, indexed, queryable row.
+// @@unique([date]) prevents duplicate holiday entries at the DB level.
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ClinicHoliday {
+  id        String   @id @default(cuid())
+  date      DateTime @db.Date // Date only — no time component stored
+  reason    String? // e.g. "Eid ul-Adha", "Independence Day"
+  createdAt DateTime @default(now())
+
+  @@unique([date])
+  @@index([date])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ContactMessage
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ContactMessage {
+  id           String    @id @default(cuid())
+  name         String
+  email        String
+  phone        String? // Normalized to 03XX-XXXXXXX if provided (DEC-010)
+  subject      String?
+  message      String    @db.Text
+  isRead       Boolean   @default(false)
+  readAt       DateTime?
+  repliedAt    DateTime?
+  assignedToId String?
+  assignedTo   User?     @relation("AssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([email])
+  @@index([isRead])
+  @@index([createdAt])
+  @@index([assignedToId]) // Admin "assigned staff" filter
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GalleryItem — Clinic gallery and Before/After treatment case comparisons
+// ─────────────────────────────────────────────────────────────────────────────
+
+model GalleryItem {
+  id           String   @id @default(cuid())
+  title        String
+  category     String   @default("General") // e.g. "Cosmetic", "Implants", "Orthodontics", "Restorative"
+  imageUrl     String   // Main image URL or "After" treatment image URL
+  beforeUrl    String?  // Optional "Before" treatment image URL for comparison cases
+  caption      String?  @db.Text
+  altText      String   // Required SEO alt text for accessibility & search engines
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([category])
+  @@index([isActive])
+  @@index([displayOrder])
+}

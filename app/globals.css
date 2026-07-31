@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  line-height: 1.5;
+  --color-brand: #1e5fa8;
+  --color-brand-soft: #76c7b7;
+  --color-accent: #f4a261;
+  --color-surface: #f6f4ef;
+  --color-background: #ffffff;
+  --color-muted: #e8f6f4;
+  --color-text: #333333;
+  --color-secondary-text: #666666;
+  --color-border: #d6dde6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(30, 95, 168, 0.15);
+  color: #1f2937;
+}

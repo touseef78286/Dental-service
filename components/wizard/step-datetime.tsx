@@ -149,13 +149,15 @@ export function StepDateTime({
               <button
                 onClick={prevMonth}
                 disabled={!canGoBackMonth}
-                className="p-2 rounded-full hover:bg-slate-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                aria-label="Previous month"
+                className="p-3 rounded-full hover:bg-slate-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={nextMonth}
-                className="p-2 rounded-full hover:bg-slate-100 transition-colors"
+                aria-label="Next month"
+                className="p-3 rounded-full hover:bg-slate-100 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -186,10 +188,10 @@ export function StepDateTime({
                   disabled={isPast}
                   onClick={() => handleDateClick(day)}
                   className={`
-                    w-full aspect-square rounded-full flex items-center justify-center text-sm font-medium transition-all
-                    ${isPast ? 'text-slate-300 cursor-not-allowed' : 'hover:bg-brand-50 hover:text-brand-700 cursor-pointer text-slate-700'}
-                    ${isSelected ? 'bg-brand-600 text-white hover:bg-brand-700 hover:text-white shadow-md shadow-brand-200 font-bold' : ''}
-                  `}
+                        w-full aspect-square rounded-full flex items-center justify-center text-sm font-medium transition-all min-h-[44px]
+                        ${isPast ? 'text-slate-300 cursor-not-allowed' : 'hover:bg-brand-50 hover:text-brand-700 cursor-pointer text-slate-700'}
+                        ${isSelected ? 'bg-brand-600 text-white hover:bg-brand-700 hover:text-white shadow-md shadow-brand-200 font-bold' : ''}
+                      `}
                 >
                   {day}
                 </button>
@@ -272,7 +274,7 @@ export function StepDateTime({
                         disabled={!slot.available}
                         onClick={() => onSelect(selectedDate, slot.time)}
                         className={`
-                          py-3 px-2 rounded-xl text-sm font-medium transition-all text-center border-2
+                          py-3 px-2 rounded-xl text-sm font-medium transition-all text-center border-2 min-h-[44px] min-w-[44px]
                           ${
                             !slot.available
                               ? 'bg-slate-50 border-slate-100 text-slate-400 cursor-not-allowed line-through'

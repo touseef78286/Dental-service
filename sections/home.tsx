@@ -145,7 +145,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="overflow-x-hidden bg-surface text-slate-950">
+    <main id="main-content" className="overflow-x-hidden bg-surface text-slate-950">
       <div className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
         <Container size="xl">
           <div className="flex items-center justify-between gap-4 py-4">

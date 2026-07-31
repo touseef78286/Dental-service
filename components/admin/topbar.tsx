@@ -82,7 +82,7 @@ export function AdminTopbar({ user, onOpenMobileMenu }: AdminTopbarProps) {
         {/* Notifications Placeholder */}
         <button
           type="button"
-          className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 focus:outline-none"
+          className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
           aria-label="Notifications"
         >
           <Bell className="h-5 w-5" />
@@ -94,7 +94,7 @@ export function AdminTopbar({ user, onOpenMobileMenu }: AdminTopbarProps) {
           <button
             type="button"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center gap-3 rounded-2xl border border-slate-200 p-1.5 pr-3 text-left hover:bg-slate-50 focus:outline-none"
+            className="flex items-center gap-3 rounded-2xl border border-slate-200 p-1.5 pr-3 text-left hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
             aria-expanded={isDropdownOpen}
             aria-haspopup="true"
           >
@@ -134,7 +134,7 @@ export function AdminTopbar({ user, onOpenMobileMenu }: AdminTopbarProps) {
                         setIsDropdownOpen(false);
                         if (!item.disabled) router.push(item.href);
                       }}
-                      className={`flex w-full items-center gap-3 px-4 py-2 text-xs font-medium transition-colors ${
+                      className={`flex w-full items-center gap-3 px-4 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 ${
                         item.disabled
                           ? 'text-slate-400 cursor-not-allowed opacity-60'
                           : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
@@ -157,7 +157,7 @@ export function AdminTopbar({ user, onOpenMobileMenu }: AdminTopbarProps) {
                   type="button"
                   disabled={isLoggingOut}
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-3 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="flex w-full items-center gap-3 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2"
                 >
                   <LogOut className="h-4 w-4 shrink-0 text-rose-500" />
                   <span>{isLoggingOut ? 'Logging out...' : 'Logout'}</span>

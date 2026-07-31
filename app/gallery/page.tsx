@@ -43,7 +43,7 @@ export default async function GalleryPage() {
   const galleryItems = await getActiveGalleryItems();
 
   return (
-    <main className="bg-surface text-slate-950">
+    <main id="main-content" className="bg-surface text-slate-950">
       <SiteHeader />
       <Section
         title="Gallery"

@@ -79,7 +79,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="bg-surface text-slate-950">
+    <main id="main-content" className="bg-surface text-slate-950">
       <SiteHeader />
       <Section
         title="Contact us"

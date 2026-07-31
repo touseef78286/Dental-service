@@ -7,7 +7,7 @@ This document serves as the canonical test matrix and quality assurance specific
 ## 1. Overview & Execution Matrix
 
 ### Implementation Status Mapping
-- **Implemented Modules**: Public Website, Appointment Booking Wizard, Contact Form & API, Native JWT Admin Authentication & Middleware Authorization, Database Layer, Rate Limiting, SEO Foundation, Admin Dashboard Modules (Milestones 6.1â€“6.4), Contact Messages inbox & Audit Log Viewer (Milestone 6.5), Public Content Integration (Milestone 6.6).
+- **Implemented Modules**: Public Website, Appointment Booking Wizard, Contact Form & API, Native JWT Admin Authentication & Middleware Authorization, Database Layer, Rate Limiting, SEO Foundation, Admin Dashboard Modules (Milestones 6.1â€“6.4), Contact Messages inbox & Audit Log Viewer (Milestone 6.5), Public Content Integration (Milestone 6.6), Public Booking Experience (Milestone 6.7).
 - **Pending Implementation**: None.
 - **Not Started**: Patient Portal.
 
@@ -269,7 +269,7 @@ Designed for fast CI/CD pipeline execution on every pull request.
 
 ### B. Regression Test Suite (Execution Time: ~ 10 Minutes)
 Executed prior to staging and production deployments.
-- Includes all scenarios from Categories 1 through 18 across implemented features (including Milestone 6.6 Public Content Integration).
+- Includes all scenarios from Categories 1 through 19 across implemented features (including Milestone 6.7 Public Booking Experience).
 
 ### C. User Acceptance Testing (UAT) Plan
 Target Audience: Clinic Admin & Staff
@@ -302,3 +302,29 @@ Target Audience: Clinic Admin & Staff
 - `[ ]` Monitor HTTP status codes (alert if 5xx errors > 0.1%).
 - `[ ]` Monitor `AuditLog` for unusual spike in `LOGIN_FAILURE` attempts.
 - `[ ]` Monitor API response latencies for `/api/appointments/availability`.
+
+---
+
+### Category 19: Public Booking Experience — Milestone 6.7 (Frozen Spec v1.0, 2026-07-31)
+
+Covers /book, /api/clinic-info, GET /api/appointments/availability, and the public booking wizard per Milestone 6.7.
+
+| Test ID | Feature Area | Priority | Preconditions | Test Steps | Expected Result | Edge Cases | Failure Scenario |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PUB-BKG-001 | Clinic Info Endpoint Load | Critical | ClinicSettings seeded | 1. Call GET /api/clinic-info. | Returns 200 OK with { success: true, data: { openTime, closeTime, slotDuration, workingDays, holidays } }. No PII, no timestamps, no Prisma types in response. | Empty clinic settings (all fields default). | Endpoint returns 500 or leaks internal fields. |
+| PUB-BKG-002 | Clinic Info DTO Whitelist | Critical | GET /api/clinic-info | 1. Inspect response JSON keys. | Only openTime, closeTime, slotDuration, workingDays, holidays present. No id, createdAt, updatedAt, passwordHash, email, 
+ole. | — | Internal fields leaked to public API. |
+| PUB-BKG-003 | Clinic Info Cache Headers | High | GET /api/clinic-info | 1. curl -I /api/clinic-info. | Cache-Control: public, s-maxage=300, stale-while-revalidate=60. | Header absent or wrong values. | No caching or wrong TTL. |
+| PUB-BKG-004 | Availability Cache Headers | High | GET /api/appointments/availability | 1. curl -I /api/appointments/availability?date=2026-08-15&serviceSlug=family-dentistry. | Cache-Control: public, s-maxage=60, stale-while-revalidate=30. | Header absent. | No caching or wrong TTL for availability. |
+| PUB-BKG-005 | Availability Cache Invalidation After Booking | Critical | Active booking + admin access | 1. Book an appointment for a specific slot. 2. Immediately call GET /api/appointments/availability for the same date/service. | The booked slot is no longer available (cache invalidated via 
+evalidateTag). | Booking just happened, cache still warm. | Stale availability shows the slot as still bookable after a successful booking. |
+| PUB-BKG-006 | Booking Recovery — Slot Unavailable (409) | Critical | Slot just booked by another user | 1. Select a slot and proceed to review. 2. Submit booking. | Error mapped to friendly message: " This slot is no longer available. Please choose another time.\ Wizard auto-navigates back to Date & Time step. | Rapid double-submit. | Raw 409 error shown to user or app crashes. |
+| PUB-BKG-007 | Booking Recovery — Validation Error (422) | High | Invalid patient data | 1. Submit booking with invalid email or missing name. | Friendly validation error displayed inline. No raw server error. | Special characters in name field. | Raw Zod error or 500 shown to user. |
+| PUB-BKG-008 | Booking Recovery — Rate Limited (429) | High | 5+ bookings from same IP within 1 hour | 1. Submit 6th booking within the rate limit window. | Error message: \Too many requests. Please wait a moment and try again.\ Retry button works. | Shared corporate NAT IP. | Rate limit bypassed or raw 429 shown. |
+| PUB-BKG-009 | Success Screen — Copy Appointment Number | High | Booking completed | 1. Complete booking. 2. Click \Copy Appointment Number\ button. 3. Verify clipboard contains the appointment number. | Clipboard populated with appointment number (e.g., ADS-2026-0001). Button text changes to \Copied\ temporarily. | Clipboard API unavailable (private browsing). | Copy button does nothing or throws error. |
+| PUB-BKG-010 | Success Screen — Clinic Info Display | High | Booking completed | 1. Complete booking. 2. Inspect success screen. | Clinic phone, address, and email displayed using shared constants (CLINIC_PHONE_DISPLAY, CLINIC_ADDRESS, CLINIC_EMAIL). No hardcoded values in the component. | Clinic settings updated in DB. | Hardcoded phone/address shown instead of live values. |
+| PUB-BKG-011 | Wizard Focus Management | High | Step transition | 1. Complete Step 1 (Service). 2. Click Next. 3. Observe focus. | Focus moves to the heading of Step 2 (Date & Time). Repeat for all step transitions. | Step transition triggered by browser back/forward. | Focus remains on previous step or is lost. |
+| PUB-BKG-012 | Wizard Timezone-Safe Display | High | Booking wizard | 1. Select a date and time slot. 2. Inspect the displayed time. | Time displayed in PKT (UTC+5). ISO offset in API request uses PKT_OFFSET_HOURS from @utils/datetime. | Booking at PKT midnight boundary. | Time displayed in UTC or wrong timezone offset. |
+| PUB-BKG-013 | Deep Link Service Pre-selection | High | Service slug exists | 1. Navigate to /book?service=family-dentistry. | Step 1 auto-pre-selects \Family Dentistry\ card. | Invalid slug (/book?service=invalid). | Page crashes or blocks user from selecting a valid service. |
+| PUB-BKG-014 | Clinic Holiday Exclusion | High | Holidays exist in ClinicSettings | 1. Select a holiday date in the calendar. 2. Observe available slots. | No slots shown for the holiday date. Holiday is excluded from availability. | Holiday on a weekend (already non-working). | Holiday date shows as available. |
+| PUB-BKG-015 | Public Booking — No Raw Server Errors | Critical | Booking wizard | 1. Trigger every error scenario (409, 422, 429, network failure). 2. Inspect error messages. | All errors show user-friendly messages. No raw server error text, stack traces, or internal error codes visible. | Unhandled error type. | Raw server error or stack trace exposed in the wizard UI. |

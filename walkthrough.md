@@ -153,3 +153,75 @@ Milestone 6.6 is **closed** — spec-conformant with the Frozen Specification v1
 - Final gate: `npx tsc --noEmit` → 0 errors · `npx eslint .` → exit 0 (22 pre-existing `no-explicit-any` warnings in pre-6.6 modules only) · `npx prisma validate` → schema valid.
 - No schema changes, no scope creep, no dead endpoints (Definitions of Done §16).
 - **Remaining follow-ups (manual, out of code scope):** `.ai/testing.md` Category 18 PUB-CNT-* E2E suite — requires a live DB/network (admin create → public reflection, curl header checks, Lighthouse).
+# Walkthrough — Public Booking Experience (Milestone 6.7)
+
+Milestone 6.7 completes the public booking experience by adding a cached clinic-info endpoint, timezone-safe slot display, booking recovery from slot-unavailable errors, and an accessible success screen with copy-to-clipboard. All changes follow the Clean Architecture layering established in Milestones 1 and 6.6 (DEC-007, DEC-029).
+
+## Public Booking Flow
+
+The booking wizard (`/book`) is a multi-step client component form managed by React state, synced to `sessionStorage` to prevent data loss on accidental reload. The flow is:
+
+1. **Step 1 — Service Selection:** User selects a dental service from cards rendered from `GET /api/services`. The selected service slug is persisted in `sessionStorage`.
+2. **Step 2 — Date & Time:** User picks a date and available time slot. Slots are fetched from `GET /api/appointments/availability` with `unstable_cache` (TTL 60s, tag `public:availability`). The date picker uses a custom month grid calendar. Past dates, closed days (Sunday), and clinic holidays are disabled.
+3. **Step 3 — Patient Info:** User enters name, email, phone, and optional notes. Zod validation runs client- and server-side. Phone numbers are normalized to canonical `03XX-XXXXXXX` form (DEC-010).
+4. **Step 4 — Review:** Confirmation summary with editable fields. On submit, `POST /api/appointments` is called.
+5. **Step 5 — Success:** Confirmation screen with appointment number, date, time, service details, clinic contact info, and a "Copy Appointment Number" button.
+
+## Clinic Info Endpoint
+
+`GET /api/clinic-info` returns the clinic configuration needed by the booking wizard:
+
+- **Endpoint:** `GET /api/clinic-info`
+- **Response shape:** `{ success: true, data: { openTime, closeTime, slotDuration, workingDays, holidays } }`
+- **Cache:** `unstable_cache` with tag `public:clinic-info`, TTL 300s. `Cache-Control: public, s-maxage=300, stale-while-revalidate=60`.
+- **DTO:** `PublicClinicInfoDTO` whitelists only the five fields above. No Prisma types, no PII, no timestamps.
+- **Holidays:** Future dates only (90-day lookahead), returned as `YYYY-MM-DD` strings.
+- **Layering:** Route → Controller → Service → Repository → DB, matching the existing project pattern.
+
+## Availability Cache
+
+Availability lookups are cached to reduce DB load and latency:
+
+- **Cache key:** `['public', 'availability']`
+- **Cache tag:** `public:availability`
+- **TTL:** 60 seconds
+- **Cache-Control:** `public, s-maxage=60, stale-while-revalidate=30` on `GET /api/appointments/availability`
+- **Invalidation:** `revalidateTag(AVAILABILITY_CACHE_TAG)` is called after a successful booking transaction in `appointment.service.ts`. This ensures the next availability request fetches fresh data immediately after a slot is consumed.
+
+## Booking Recovery
+
+The review step maps API errors to user-friendly messages with recovery paths:
+
+- **409 Conflict (slot unavailable):** Displays "This slot is no longer available. Please choose another time." and auto-navigates back to the Date & Time step via `onRetryBooking`.
+- **422 Unprocessable (validation error):** Displays inline validation messages. No raw server errors.
+- **429 Too Many Requests:** Displays "Too many requests. Please wait a moment and try again." with a working retry button.
+- **Network failure:** Displays "Network failure" with a retry button.
+- **No raw server errors** are exposed to the user — all errors are handled by `withErrorHandler` at the route level and mapped in the review step.
+
+## Success Screen Improvements
+
+The success screen (`step-success.tsx`) provides clear next steps and easy access to clinic contact info:
+
+- **Appointment number** displayed prominently with a "Copy Appointment Number" button using the clipboard API. Button text changes to "Copied" temporarily. `aria-label` describes the action.
+- **Clinic contact info** (phone, address, email) uses shared constants from `@constants/clinic` (`CLINIC_PHONE_DISPLAY`, `CLINIC_ADDRESS`, `CLINIC_EMAIL`) — no hardcoded values.
+- **`aria-live="polite"`** on the confirmation section so screen readers announce the booking confirmation.
+- **Email display** added for the patient to reference.
+
+## Timezone Handling
+
+All slot times are displayed in PKT (UTC+5). The `PKT_OFFSET_HOURS = 5` constant is defined once in `utils/datetime.ts` and imported where needed. The ISO 8601 offset (`+05:00`) is computed via `String(PKT_OFFSET_HOURS).padStart(2, '0')` in the review step.
+
+## Focus Management
+
+After every step transition, keyboard focus moves to the new step heading via `requestAnimationFrame` + `querySelector` for `[role="heading"], h1, h2, h3`. This ensures screen reader and keyboard users are always positioned at the top of the new step.
+
+## Validation Gate (green)
+
+- `npx tsc --noEmit` → 0 errors
+- `npx eslint .` → exit 0, 0 errors (pre-existing warnings only)
+- `npx prisma validate` → schema valid
+- No schema changes were required for Milestone 6.7.
+
+## Remaining follow-up (manual)
+
+Manual E2E checks per `.ai/testing.md` Category 19 (PUB-BKG-*) — requires a live DB/network.

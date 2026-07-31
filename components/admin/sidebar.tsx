@@ -63,7 +63,7 @@ export function AdminSidebar({ onItemClick, role }: AdminSidebarProps) {
               key={item.href}
               href={item.href}
               onClick={onItemClick}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors min-h-[44px] ${
                 isActive
                   ? 'bg-teal-600 text-white shadow-sm'
                   : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'

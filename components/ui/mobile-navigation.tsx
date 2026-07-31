@@ -37,7 +37,7 @@ export function MobileNavigation({ className, items, ...props }: MobileNavigatio
             <Link
               key={item.href}
               href={item.href}
-              className="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-brand-soft/10"
+              className="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-brand-soft/10 min-h-[44px] flex items-center"
               onClick={() => setOpen(false)}
             >
               {item.label}

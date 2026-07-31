@@ -31,7 +31,7 @@ export default async function BookPage({ searchParams }: BookPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-slate-50 pt-24 pb-24">
+      <main id="main-content" className="min-h-screen bg-slate-50 pt-24 pb-24">
         <Section className="pb-8 pt-12 md:pt-16">
           <Container size="sm">
             <div className="text-center mb-10">

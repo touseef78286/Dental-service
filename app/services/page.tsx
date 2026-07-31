@@ -86,7 +86,7 @@ export default async function ServicesPage() {
   const jsonLd = buildJsonLd(services);
 
   return (
-    <main className="bg-surface text-slate-950">
+    <main id="main-content" className="bg-surface text-slate-950">
       <SiteHeader />
       <script
         type="application/ld+json"

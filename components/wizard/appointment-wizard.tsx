@@ -120,6 +120,17 @@ export function AppointmentWizard({ services, initialServiceSlug }: AppointmentW
     setStep(2);
   };
 
+  const steps = ['Service', 'Date & Time', 'Details', 'Review'];
+
+  // Announce step changes to screen readers
+  const [announcement, setAnnouncement] = React.useState('');
+
+  React.useEffect(() => {
+    if (isMounted) {
+      setAnnouncement(`Step ${step} of 4: ${steps[step - 1]}`);
+    }
+  }, [step, isMounted, steps]);
+
   if (!isMounted) return null; // Avoid hydration mismatch
 
   // Wizard Steps rendering
@@ -180,11 +191,14 @@ export function AppointmentWizard({ services, initialServiceSlug }: AppointmentW
         return null;
     }
   };
-
-  const steps = ['Service', 'Date & Time', 'Details', 'Review'];
+  // const steps = ['Service', 'Date & Time', 'Details', 'Review']; // moved up
 
   return (
     <div className="flex flex-col w-full min-h-[500px]">
+      {/* Screen reader announcement for step changes */}
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </div>
       {step < 5 && (
         <div className="px-6 pt-8 pb-4 border-b border-slate-100 bg-slate-50/50">
           <div className="flex items-center justify-between mb-4">

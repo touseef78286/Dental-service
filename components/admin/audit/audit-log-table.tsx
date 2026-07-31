@@ -150,7 +150,7 @@ export function AuditLogTable({
                   <button
                     type="button"
                     onClick={() => onViewDetails(item)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-teal-700 focus:outline-none"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>View</span>

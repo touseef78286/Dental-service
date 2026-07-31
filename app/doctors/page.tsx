@@ -67,7 +67,7 @@ export default async function DoctorsPage() {
   const jsonLd = buildJsonLd(doctors);
 
   return (
-    <main className="bg-surface text-slate-950">
+    <main id="main-content" className="bg-surface text-slate-950">
       <SiteHeader />
       {doctors.length > 0 ? (
         <script

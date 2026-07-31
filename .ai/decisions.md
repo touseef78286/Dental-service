@@ -561,3 +561,85 @@ alert\\ and \ria-live=\polite\\ screen-reader attributes to the login form erro
   - `.ai/tasks.md` (Phase H), `.ai/progress.md`, `walkthrough.md`
 - **Status:** Closed
 
+
+## DEC-032: Public Clinic Info Endpoint Architecture (Milestone 6.7)
+
+- **Date:** 2026-07-31
+- **Category:** Architecture
+- **Decision:** Implement a public clinic-info endpoint (GET /api/clinic-info) using a dedicated Clean Architecture layering: repository ? service ? controller ? route. The endpoint returns only whitelisted DTO fields (openTime, closeTime, slotDuration, workingDays, holidays) and is served with Cache-Control headers matching the caching strategy. No business logic leaks into the controller or route layer. The repository reuses the existing getClinicSettings() function and performs a direct prisma.clinicHoliday.findMany for future dates only.
+- **Reason:** The public booking wizard needs clinic hours and holiday data to render the date picker correctly. A dedicated endpoint keeps this data separate from the public content layer (Milestone 6.6) and allows independent caching and invalidation. The DTO whitelist ensures no PII or internal Prisma types are exposed.
+- **Alternatives Considered:**
+  - Embed clinic info in the existing public content service (lib/public/public-content.service.ts): rejected — clinic info has different cache TTL (300s vs 300s shared) and different cache tags, and mixing concerns violates the single-responsibility principle.
+  - Fetch clinic info from the client on each page load: rejected — no caching, no tag-based invalidation, and the data is the same for all users.
+- **Impact:** A new public API route at /api/clinic-info serves clinic configuration with proper caching. The lib/public/ layer gains a new clinic-info module following the established repository ? service ? controller pattern. No schema changes required.
+- **Related Files:**
+  - lib/public/clinic-info.dtos.ts
+  - lib/public/clinic-info.repository.ts
+  - lib/public/clinic-info.service.ts
+  - lib/public/clinic-info.controller.ts
+  - pp/api/clinic-info/route.ts
+  - lib/clinic/clinic-settings.repository.ts
+- **Status:** Active
+
+## DEC-033: Availability Caching Strategy (Milestone 6.7)
+
+- **Date:** 2026-07-31
+- **Category:** Performance
+- **Decision:** Wrap getAvailableSlots in unstable_cache with cache tag public:availability, TTL 60s, and deterministic key ['public', 'availability']. After a successful booking transaction, call 
+evalidateTag(AVAILABILITY_CACHE_TAG) to invalidate the cache immediately. The availability API route (GET /api/appointments/availability) returns Cache-Control: public, s-maxage=60, stale-while-revalidate=30. The booking POST endpoint (POST /api/appointments) does not set cache headers (it is a mutation).
+- **Reason:** Availability lookups are read-heavy and identical for all users requesting the same service+date combination. Caching reduces DB load and latency. The 60s TTL balances freshness with performance — clinic hours changes are rare and the 
+evalidateTag mechanism ensures immediate propagation when a booking consumes a slot. The stale-while-revalidate pattern ensures users never see a loading state for cached availability data.
+- **Alternatives Considered:**
+  - No caching: rejected — every availability request would hit the DB, increasing latency and load under concurrent booking traffic.
+  - Longer TTL (e.g., 300s): rejected — availability changes immediately after a booking; a long TTL would serve stale data for up to 5 minutes.
+  - 
+evalidatePath instead of 
+evalidateTag: rejected — tag-based invalidation is more precise and avoids unnecessary revalidation of unrelated pages.
+- **Impact:** Availability API responses are cached at the Edge/ISR level for 60s. After a booking, the cache is invalidated immediately, so the next request fetches fresh data. DB load for availability lookups is reduced by up to the TTL window.
+- **Related Files:**
+  - lib/appointments/appointment.service.ts (getAvailableSlots, revalidateTag)
+  - lib/appointments/appointment.controller.ts (Cache-Control header)
+  - pp/api/appointments/availability/route.ts
+  - pp/api/appointments/route.ts (booking POST)
+- **Status:** Active
+
+## DEC-034: PKT Offset Hours Consolidation (Milestone 6.7)
+
+- **Date:** 2026-07-31
+- **Category:** Code Quality
+- **Decision:** Consolidate the timezone offset constant into a single exported PKT_OFFSET_HOURS = 5 in utils/datetime.ts. Derive PKT_OFFSET_MS from it. Remove the duplicate const PKT_OFFSET_HOURS = 5 that previously existed in ppointment.service.ts. All consumers import PKT_OFFSET_HOURS from @utils/datetime. The step-review.tsx component uses String(PKT_OFFSET_HOURS).padStart(2, '0') to format the ISO 8601 timezone offset (+05:00) for the booking API request.
+- **Reason:** Having the same constant defined in two places creates a maintenance risk — if the offset ever changes, both locations must be updated. Consolidating into a single source of truth in utils/datetime.ts (the shared utility module) ensures consistency. The derived PKT_OFFSET_MS eliminates a second duplicate computation.
+- **Alternatives Considered:**
+  - Keep both constants and add a lint rule to prevent drift: rejected — lint rules can be bypassed and do not prevent the logical duplication.
+  - Use a hardcoded +05:00 string in the ISO offset computation: rejected — hardcoded timezone offsets are a maintenance hazard and violate the single-source-of-truth principle established by DEC-009.
+  - Use Intl.DateTimeFormat().resolvedOptions().timeZoneOffset: rejected — returns minutes and is browser-dependent; the PKT offset is a fixed business constant.
+- **Impact:** utils/datetime.ts is the canonical location for the PKT timezone offset. ppointment.service.ts no longer defines its own copy. All consumers import from @utils/datetime. No behavior change — the value remains 5.
+- **Related Files:**
+  - utils/datetime.ts (export const PKT_OFFSET_HOURS = 5)
+  - lib/appointments/appointment.service.ts (imports PKT_OFFSET_HOURS)
+  - components/wizard/step-review.tsx (imports PKT_OFFSET_HOURS for ISO offset)
+- **Status:** Active
+
+## DEC-035: Public Booking UX Resilience (Milestone 6.7)
+
+- **Date:** 2026-07-31
+- **Category:** UX / Resilience
+- **Decision:** Implement three resilience patterns in the public booking wizard:
+  1. **Error mapping with recovery:** API errors in the review step are mapped to user-friendly messages (409 ?  Slot no longer available with auto-navigate to Date & Time step; 422 ? validation summary; 429 ? Too many requests — please wait and try again with retry button). No raw server errors are exposed to the user.
+  2. **Focus management on step transitions:** After every step transition, keyboard focus moves to the new step heading via 
+equestAnimationFrame + querySelector for [role=heading], h1, h2, h3. This ensures screen reader and keyboard users are always positioned at the top of the new step.
+  3. **Success screen accessibility:** The confirmation section uses ria-live=polite so screen readers announce the booking confirmation. A Copy Appointment Number button with ria-label provides a secondary action. Clinic contact info (phone, address, email) uses shared constants from @constants/clinic — no hardcoded values.
+- **Reason:** The booking wizard is the primary user-facing flow for the clinic. Errors must be communicated clearly without exposing internal details. Focus management ensures accessibility compliance and a smooth experience for keyboard and screen reader users. The success screen provides clear information and actions.
+- **Alternatives Considered:**
+  - Show raw error messages for debugging: rejected — exposes internal implementation details and confuses users.
+  - No focus management on step transitions: rejected — violates WCAG 2.1 AA focus order requirements and disorienting for keyboard/screen reader users.
+  - Hardcode clinic contact info in the success screen: rejected — violates DEC-009 (ClinicSettings as single source of truth) and requires code changes to update contact info.
+- **Impact:** The booking wizard handles errors gracefully with user-friendly messages and recovery paths. Keyboard and screen reader users have a smooth, accessible experience. The success screen provides clear information and actions.
+- **Related Files:**
+  - components/wizard/step-review.tsx (error mapping, PKT_OFFSET_HOURS)
+  - components/wizard/appointment-wizard.tsx (focus management, onRetryBooking)
+  - components/wizard/step-success.tsx (aria-live, copy button, shared constants)
+  - components/wizard/step-datetime.tsx (aria-live regions)
+  - constants/clinic.ts (CLINIC_PHONE_DISPLAY, CLINIC_ADDRESS, CLINIC_EMAIL)
+  - utils/datetime.ts (PKT_OFFSET_HOURS)
+- **Status:** Active

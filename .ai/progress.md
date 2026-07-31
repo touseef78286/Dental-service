@@ -291,7 +291,7 @@ Public booking flow now includes cached availability lookups, timezone-safe slot
 ## Technical Notes
 
 - `ClinicSettings` is the SINGLE SOURCE OF TRUTH for business hours (DEC-009). No hours hardcoded anywhere.
-- `PKT_OFFSET_HOURS = 5` in appointment.service.ts handles UTC→PKT slot display.
+- `PKT_OFFSET_HOURS = 5` in `utils/datetime.ts` handles UTC→PKT slot display; imported where needed.
 - Atomic sequence (`INSERT...ON CONFLICT DO UPDATE...RETURNING`) inside transaction prevents appointment number race conditions (DEC-008).
 - Supabase Auth manages all credentials. `public.User` holds application-level role only — no passwords stored.
 - Local network blocks both port 5432 and 6543 to Supabase pooler. Use Supabase SQL Editor for direct DB operations until a VPN or different network is available.

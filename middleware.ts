@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken, COOKIE_NAME } from '@lib/auth/session';
 
+export const runtime = 'nodejs';
+
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 

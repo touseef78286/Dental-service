@@ -1,8 +1,3 @@
--- Migration 001: Initial Schema
--- Anas Dental Services
--- Generated: 2026-07-28
--- Run this in Supabase SQL Editor: https://supabase.com/dashboard/project/vclnguesoalqhhokgoln/sql/new
-
 -- CreateEnum
 CREATE TYPE "Role" AS ENUM ('ADMIN', 'DOCTOR', 'RECEPTIONIST');
 
@@ -13,9 +8,12 @@ CREATE TYPE "AppointmentStatus" AS ENUM ('PENDING', 'CONFIRMED', 'CANCELLED', 'C
 CREATE TABLE "User" (
     "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "role" "Role" NOT NULL DEFAULT 'RECEPTIONIST',
     "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "failedLoginAttempts" INTEGER NOT NULL DEFAULT 0,
+    "lockedUntil" TIMESTAMP(3),
     "lastLoginAt" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -113,6 +111,19 @@ CREATE TABLE "ClinicSettings" (
 );
 
 -- CreateTable
+CREATE TABLE "AuditLog" (
+    "id" TEXT NOT NULL,
+    "action" TEXT NOT NULL,
+    "userId" TEXT,
+    "email" TEXT,
+    "ipAddress" TEXT,
+    "userAgent" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "AuditLog_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "ClinicHoliday" (
     "id" TEXT NOT NULL,
     "date" DATE NOT NULL,
@@ -140,65 +151,72 @@ CREATE TABLE "ContactMessage" (
     CONSTRAINT "ContactMessage_pkey" PRIMARY KEY ("id")
 );
 
--- CreateIndex
+-- CreateTable
+CREATE TABLE "GalleryItem" (
+    "id" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "category" TEXT NOT NULL DEFAULT 'General',
+    "imageUrl" TEXT NOT NULL,
+    "beforeUrl" TEXT,
+    "caption" TEXT,
+    "altText" TEXT NOT NULL,
+    "displayOrder" INTEGER NOT NULL DEFAULT 0,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "GalleryItem_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex: User
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE INDEX "User_role_idx" ON "User"("role");
+CREATE INDEX "User_isActive_idx" ON "User"("isActive");
 
--- CreateIndex
+-- CreateIndex: DoctorProfile
 CREATE UNIQUE INDEX "DoctorProfile_userId_key" ON "DoctorProfile"("userId");
-
--- CreateIndex
 CREATE INDEX "DoctorProfile_isActive_idx" ON "DoctorProfile"("isActive");
-
--- CreateIndex
 CREATE INDEX "DoctorProfile_displayOrder_idx" ON "DoctorProfile"("displayOrder");
 
--- CreateIndex
+-- CreateIndex: DentalService
 CREATE UNIQUE INDEX "DentalService_slug_key" ON "DentalService"("slug");
-
--- CreateIndex
 CREATE INDEX "DentalService_isActive_idx" ON "DentalService"("isActive");
-
--- CreateIndex
 CREATE INDEX "DentalService_displayOrder_idx" ON "DentalService"("displayOrder");
 
--- CreateIndex
+-- CreateIndex: Appointment
 CREATE UNIQUE INDEX "Appointment_appointmentNumber_key" ON "Appointment"("appointmentNumber");
-
--- CreateIndex
+CREATE UNIQUE INDEX "Appointment_serviceId_dateTime_key" ON "Appointment"("serviceId", "dateTime");
 CREATE INDEX "Appointment_email_idx" ON "Appointment"("email");
-
--- CreateIndex
 CREATE INDEX "Appointment_phone_idx" ON "Appointment"("phone");
-
--- CreateIndex
 CREATE INDEX "Appointment_status_idx" ON "Appointment"("status");
-
--- CreateIndex
 CREATE INDEX "Appointment_dateTime_idx" ON "Appointment"("dateTime");
-
--- CreateIndex
+CREATE INDEX "Appointment_assignedToId_idx" ON "Appointment"("assignedToId");
 CREATE INDEX "Appointment_serviceId_dateTime_status_idx" ON "Appointment"("serviceId", "dateTime", "status");
 
--- CreateIndex
-CREATE UNIQUE INDEX "Appointment_serviceId_dateTime_key" ON "Appointment"("serviceId", "dateTime");
-
--- CreateIndex
+-- CreateIndex: AppointmentStatusHistory
 CREATE INDEX "AppointmentStatusHistory_appointmentId_idx" ON "AppointmentStatusHistory"("appointmentId");
+CREATE INDEX "AppointmentStatusHistory_appointmentId_createdAt_idx" ON "AppointmentStatusHistory"("appointmentId", "createdAt");
 
--- CreateIndex
+-- CreateIndex: AuditLog
+CREATE INDEX "AuditLog_userId_idx" ON "AuditLog"("userId");
+CREATE INDEX "AuditLog_email_idx" ON "AuditLog"("email");
+CREATE INDEX "AuditLog_action_idx" ON "AuditLog"("action");
+CREATE INDEX "AuditLog_createdAt_idx" ON "AuditLog"("createdAt");
+
+-- CreateIndex: ClinicHoliday
+CREATE UNIQUE INDEX "ClinicHoliday_date_key" ON "ClinicHoliday"("date");
 CREATE INDEX "ClinicHoliday_date_idx" ON "ClinicHoliday"("date");
 
--- CreateIndex
-CREATE UNIQUE INDEX "ClinicHoliday_date_key" ON "ClinicHoliday"("date");
-
--- CreateIndex
+-- CreateIndex: ContactMessage
 CREATE INDEX "ContactMessage_email_idx" ON "ContactMessage"("email");
-
--- CreateIndex
 CREATE INDEX "ContactMessage_isRead_idx" ON "ContactMessage"("isRead");
-
--- CreateIndex
 CREATE INDEX "ContactMessage_createdAt_idx" ON "ContactMessage"("createdAt");
+CREATE INDEX "ContactMessage_assignedToId_idx" ON "ContactMessage"("assignedToId");
+
+-- CreateIndex: GalleryItem
+CREATE INDEX "GalleryItem_category_idx" ON "GalleryItem"("category");
+CREATE INDEX "GalleryItem_isActive_idx" ON "GalleryItem"("isActive");
+CREATE INDEX "GalleryItem_displayOrder_idx" ON "GalleryItem"("displayOrder");
 
 -- AddForeignKey
 ALTER TABLE "DoctorProfile" ADD CONSTRAINT "DoctorProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -216,29 +234,7 @@ ALTER TABLE "AppointmentStatusHistory" ADD CONSTRAINT "AppointmentStatusHistory_
 ALTER TABLE "AppointmentStatusHistory" ADD CONSTRAINT "AppointmentStatusHistory_changedById_fkey" FOREIGN KEY ("changedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "AuditLog" ADD CONSTRAINT "AuditLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "ContactMessage" ADD CONSTRAINT "ContactMessage_assignedToId_fkey" FOREIGN KEY ("assignedToId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- Prisma migration tracking table
-CREATE TABLE IF NOT EXISTS "_prisma_migrations" (
-    "id" VARCHAR(36) NOT NULL,
-    "checksum" VARCHAR(64) NOT NULL,
-    "finished_at" TIMESTAMPTZ,
-    "migration_name" VARCHAR(255) NOT NULL,
-    "logs" TEXT,
-    "rolled_back_at" TIMESTAMPTZ,
-    "started_at" TIMESTAMPTZ NOT NULL DEFAULT now(),
-    "applied_steps_count" INTEGER NOT NULL DEFAULT 0,
-    CONSTRAINT "_prisma_migrations_pkey" PRIMARY KEY ("id")
-);
-
--- Record this migration as applied
-INSERT INTO "_prisma_migrations" ("id", "checksum", "finished_at", "migration_name", "logs", "started_at", "applied_steps_count")
-VALUES (
-    gen_random_uuid()::text,
-    'migration-001-manual',
-    now(),
-    '20260728000000_migration-001-initial-schema',
-    NULL,
-    now(),
-    1
-);

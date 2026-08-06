@@ -198,11 +198,11 @@ anas-dental-services/
 | `DATABASE_URL`         | Supabase transaction pooler (port 6543)               | `postgresql://user:pass@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1` |
 | `DIRECT_URL`           | Supabase direct connection (port 5432) for migrations | `postgresql://user:pass@db.xxx.supabase.co:5432/postgres?connect_timeout=15`                                      |
 | `JWT_SECRET`           | 32+ char random string                                | `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`                                  |
-| `NEXT_PUBLIC_APP_URL`  | Production URL                                        | `https://your-project.vercel.app`                                                                                 |
-| `NEXT_PUBLIC_SITE_URL` | Same as above                                         | `https://your-project.vercel.app`                                                                                 |
+| `NEXT_PUBLIC_APP_URL`  | Production URL                                        | `[https://your-project.vercel.app](https://dental-clinic-service-beta.vercel.app/)`                                                                                 |
+| `NEXT_PUBLIC_SITE_URL` | Same as above                                         | `[https://your-project.vercel.app](https://dental-clinic-service-beta.vercel.app/)`                                                                                 |
 | `ADMIN_EMAIL`          | Initial admin email                                   | `admin@anasdental.com`                                                                                            |
 | `ADMIN_NAME`           | Admin display name                                    | `Dr. Anas`                                                                                                        |
-| `ADMIN_PASSWORD`       | Strong password for seeding                           | `StrongP@ssw0rd!2024`                                                                                             |
+| `ADMIN_PASSWORD`       | Strong password for seeding                           | `zenith123@#$`                                                                                             |
 
 ### Optional
 

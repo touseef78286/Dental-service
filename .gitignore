@@ -20,6 +20,7 @@ yarn-error.log*
 # Build output
 build
 dist
+*.tsbuildinfo
 
 # Local tooling & AI agent config (may contain API keys — never commit)
 .continue

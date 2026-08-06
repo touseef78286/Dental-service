@@ -1,0 +1,21 @@
+# Normalize line endings to LF for all text files.
+# Prevents CRLF/CR from entering the repository and breaking prettier
+# (endOfLine: "lf") checks during `next build` lint on CI/deploy.
+* text=auto eol=lf
+
+# Binary files must never be normalized
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.lock binary

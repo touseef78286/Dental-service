@@ -177,7 +177,7 @@ export function AppointmentDrawer({
             onClick={() => setActiveTab('details')}
             className={`flex items-center gap-2 border-b-2 px-4 py-2.5 font-semibold transition-colors ${
               activeTab === 'details'
-                ? 'border-teal-600 text-teal-700'
+                ? 'border-brand-600 text-brand-700'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -189,7 +189,7 @@ export function AppointmentDrawer({
             onClick={() => setActiveTab('history')}
             className={`flex items-center gap-2 border-b-2 px-4 py-2.5 font-semibold transition-colors ${
               activeTab === 'history'
-                ? 'border-teal-600 text-teal-700'
+                ? 'border-brand-600 text-brand-700'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -224,13 +224,13 @@ export function AppointmentDrawer({
                 </div>
                 <div className="flex items-center gap-2 text-slate-600">
                   <Mail className="h-3.5 w-3.5 text-slate-400" />
-                  <a href={`mailto:${appointment.email}`} className="text-teal-700 underline">
+                  <a href={`mailto:${appointment.email}`} className="text-brand-700 underline">
                     {appointment.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-slate-600">
                   <Phone className="h-3.5 w-3.5 text-slate-400" />
-                  <a href={`tel:${appointment.phone}`} className="text-teal-700 underline">
+                  <a href={`tel:${appointment.phone}`} className="text-brand-700 underline">
                     {appointment.phone}
                   </a>
                 </div>
@@ -273,7 +273,7 @@ export function AppointmentDrawer({
                   id="doctorSelect"
                   value={assignedDoctorId}
                   onChange={(e) => setAssignedDoctorId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                  className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
                 >
                   <option value="">Unassigned</option>
                   {doctors.map((d) => (
@@ -297,7 +297,7 @@ export function AppointmentDrawer({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Add internal notes regarding patient preferences or medical considerations..."
-                  className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                  className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
                 />
               </div>
 
@@ -340,7 +340,7 @@ export function AppointmentDrawer({
                       placeholder="Optional reason for status change (logged to audit)..."
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
                     />
                   </div>
 
@@ -412,7 +412,7 @@ export function AppointmentDrawer({
               <div className="relative border-l-2 border-slate-200 pl-4 space-y-6">
                 {appointment.statusHistory.map((history) => (
                   <div key={history.id} className="relative space-y-1">
-                    <div className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-teal-600 ring-4 ring-white" />
+                    <div className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-brand-600 ring-4 ring-white" />
                     <div className="flex items-center gap-2">
                       <Badge className="bg-slate-100 text-slate-700 border-slate-200">
                         {history.fromStatus} → {history.toStatus}

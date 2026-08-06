@@ -188,7 +188,7 @@ model ClinicSettings {
   openTime     String   @default("09:00") // HH:MM in PKT local time
   closeTime    String   @default("19:00") // HH:MM in PKT local time
   slotDuration Int      @default(30) // minutes per booking slot
-  workingDays  String   @default("[1,2,3,4,6]") // JSON int[] — 0=Sun, 1=Mon … 6=Sat
+  workingDays  String   @default("[1,2,3,4,5,6]") // JSON int[] — 0=Sun, 1=Mon … 6=Sat
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

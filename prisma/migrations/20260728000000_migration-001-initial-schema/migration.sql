@@ -103,7 +103,7 @@ CREATE TABLE "ClinicSettings" (
     "openTime" TEXT NOT NULL DEFAULT '09:00',
     "closeTime" TEXT NOT NULL DEFAULT '19:00',
     "slotDuration" INTEGER NOT NULL DEFAULT 30,
-    "workingDays" TEXT NOT NULL DEFAULT '[1,2,3,4,6]',
+    "workingDays" TEXT NOT NULL DEFAULT '[1,2,3,4,5,6]',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 

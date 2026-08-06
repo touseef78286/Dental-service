@@ -40,6 +40,8 @@ interface AppointmentWizardProps {
 
 const STORAGE_KEY = 'ads-booking-state';
 
+const STEP_LABELS = ['Service', 'Date & Time', 'Details', 'Review'];
+
 const initialBookingState: BookingState = {
   serviceId: null,
   date: null,
@@ -120,7 +122,7 @@ export function AppointmentWizard({ services, initialServiceSlug }: AppointmentW
     setStep(2);
   };
 
-  const steps = ['Service', 'Date & Time', 'Details', 'Review'];
+  const steps = STEP_LABELS;
 
   // Announce step changes to screen readers
   const [announcement, setAnnouncement] = React.useState('');

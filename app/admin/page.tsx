@@ -38,7 +38,7 @@ export default async function AdminDashboardPage() {
           title="Total Appointments"
           value={stats.totalAppointments}
           icon={CalendarDays}
-          badgeColor="teal"
+          badgeColor="brand"
           description="Lifetime bookings across all services"
         />
         <AdminStatCard
@@ -81,7 +81,7 @@ export default async function AdminDashboardPage() {
       {/* Quick Status Notice & Module Status Section */}
       <Card className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>

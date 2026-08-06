@@ -180,14 +180,14 @@ export function ContactDrawer({
             </div>
             <div className="flex items-center gap-2 text-slate-600">
               <Mail className="h-3.5 w-3.5 text-slate-400" />
-              <a href={`mailto:${message.email}`} className="text-teal-700 underline">
+              <a href={`mailto:${message.email}`} className="text-brand-700 underline">
                 {message.email}
               </a>
             </div>
             {message.phone && (
               <div className="flex items-center gap-2 text-slate-600">
                 <Phone className="h-3.5 w-3.5 text-slate-400" />
-                <a href={`tel:${message.phone}`} className="text-teal-700 underline">
+                <a href={`tel:${message.phone}`} className="text-brand-700 underline">
                   {message.phone}
                 </a>
               </div>
@@ -248,7 +248,7 @@ export function ContactDrawer({
                 id="assigneeSelect"
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
               >
                 <option value="">Unassigned</option>
                 {staff.map((s) => (
@@ -289,7 +289,7 @@ export function ContactDrawer({
               type="button"
               disabled={isUpdating}
               onClick={() => handleToggleRead(!message.isRead)}
-              className="flex-1 justify-center gap-1.5 bg-teal-600 text-white hover:bg-teal-700 rounded-xl"
+              className="flex-1 justify-center gap-1.5 bg-brand-600 text-white hover:bg-brand-700 rounded-xl"
             >
               {message.isRead ? (
                 <>

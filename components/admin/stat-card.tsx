@@ -8,11 +8,11 @@ export interface AdminStatCardProps {
   value: number | string;
   icon: LucideIcon;
   description?: string;
-  badgeColor?: 'teal' | 'amber' | 'emerald' | 'blue' | 'rose' | 'slate';
+  badgeColor?: 'brand' | 'amber' | 'emerald' | 'blue' | 'rose' | 'slate';
 }
 
 const colorStyles = {
-  teal: 'bg-teal-50 text-teal-700 border-teal-100',
+  brand: 'bg-brand-50 text-brand-700 border-brand-100',
   amber: 'bg-amber-50 text-amber-700 border-amber-100',
   emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
   blue: 'bg-blue-50 text-blue-700 border-blue-100',
@@ -25,7 +25,7 @@ export function AdminStatCard({
   value,
   icon: Icon,
   description,
-  badgeColor = 'teal',
+  badgeColor = 'brand',
 }: AdminStatCardProps) {
   return (
     <Card className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">

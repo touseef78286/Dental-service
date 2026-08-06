@@ -432,8 +432,8 @@ export async function bulkChangeAppointmentStatus(params: {
       });
 
       successful.push(id);
-    } catch (err: any) {
-      failed.push({ id, reason: err.message || 'Update failed.' });
+    } catch (err: unknown) {
+      failed.push({ id, reason: err instanceof Error ? err.message : 'Update failed.' });
     }
   }
 

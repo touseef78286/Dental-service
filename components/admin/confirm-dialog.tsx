@@ -48,7 +48,7 @@ export function AdminConfirmDialog({
             className={
               isDangerous
                 ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                : 'bg-teal-700 hover:bg-teal-800 text-white'
+                : 'bg-brand-700 hover:bg-brand-800 text-white'
             }
           >
             {isLoading ? 'Processing...' : confirmLabel}

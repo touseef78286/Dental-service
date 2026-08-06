@@ -53,8 +53,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500">
-          © {CURRENT_YEAR} Anas Dental Services. All placeholder content is clearly marked for
-          future refinement.
+          © {CURRENT_YEAR} Anas Dental Services. All rights reserved.
         </div>
       </Container>
     </footer>

@@ -66,7 +66,7 @@ export function HolidayTable({ holidays, onAddHoliday, onDeleteHoliday }: Holida
         className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 text-xs"
       >
         <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-slate-700">
-          <Calendar className="h-4 w-4 text-teal-600" />
+          <Calendar className="h-4 w-4 text-brand-600" />
           <span>Register New Clinic Holiday / Closure Date</span>
         </div>
 
@@ -115,7 +115,7 @@ export function HolidayTable({ holidays, onAddHoliday, onDeleteHoliday }: Holida
           <Button
             type="submit"
             disabled={isAdding}
-            className="gap-2 rounded-xl bg-teal-600 text-white hover:bg-teal-700 h-9"
+            className="gap-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 h-9"
           >
             {isAdding ? (
               <>

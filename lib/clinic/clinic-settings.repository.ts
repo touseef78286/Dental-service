@@ -1,19 +1,6 @@
 import { type Prisma } from '@prisma/client';
 import { prisma } from '@lib/prisma';
-
-export interface ClinicSettings {
-  openTime: string;
-  closeTime: string;
-  slotDuration: number;
-  workingDays: number[];
-}
-
-const SETTINGS_FALLBACK: Readonly<ClinicSettings> = {
-  openTime: '09:00',
-  closeTime: '19:00',
-  slotDuration: 30,
-  workingDays: [1, 2, 3, 4, 6],
-};
+import { CLINIC_HOURS_FALLBACK, type ClinicSettings } from './clinic-hours';
 
 export async function getClinicSettings(): Promise<ClinicSettings> {
   const row = await prisma.clinicSettings.findUnique({
@@ -21,17 +8,17 @@ export async function getClinicSettings(): Promise<ClinicSettings> {
   });
 
   if (!row) {
-    return { ...SETTINGS_FALLBACK };
+    return { ...CLINIC_HOURS_FALLBACK };
   }
 
-  let workingDays: number[] = [...SETTINGS_FALLBACK.workingDays];
+  let workingDays: number[] = [...CLINIC_HOURS_FALLBACK.workingDays];
   try {
     const parsed: unknown = JSON.parse(row.workingDays);
     if (Array.isArray(parsed) && parsed.every((v) => typeof v === 'number')) {
       workingDays = parsed as number[];
     }
   } catch {
-    workingDays = [...SETTINGS_FALLBACK.workingDays];
+    workingDays = [...CLINIC_HOURS_FALLBACK.workingDays];
   }
 
   return {

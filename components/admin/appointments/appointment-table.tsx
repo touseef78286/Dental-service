@@ -74,7 +74,7 @@ export function AppointmentTable({
       >
         <span>{label}</span>
         <ArrowUpDown
-          className={`h-3.5 w-3.5 ${isSorted ? 'text-teal-600 font-bold' : 'text-slate-400'}`}
+          className={`h-3.5 w-3.5 ${isSorted ? 'text-brand-600 font-bold' : 'text-slate-400'}`}
         />
       </button>
     );
@@ -134,7 +134,7 @@ export function AppointmentTable({
               <tr
                 key={item.id}
                 className={`transition-colors hover:bg-slate-50/80 ${
-                  isSelected ? 'bg-teal-50/40' : ''
+                  isSelected ? 'bg-brand-50/40' : ''
                 }`}
               >
                 <td className="p-4">
@@ -153,7 +153,7 @@ export function AppointmentTable({
                 <td className="p-4 font-medium text-slate-700">{item.serviceName}</td>
                 <td className="p-4">
                   <div className="flex items-center gap-1.5 font-medium text-slate-900">
-                    <Calendar className="h-3.5 w-3.5 text-teal-600" />
+                    <Calendar className="h-3.5 w-3.5 text-brand-600" />
                     <span>{dateStr}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
@@ -178,7 +178,7 @@ export function AppointmentTable({
                   <button
                     type="button"
                     onClick={() => onViewDetails(item)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-teal-700 focus:outline-none"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-700 focus:outline-none"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>Details</span>

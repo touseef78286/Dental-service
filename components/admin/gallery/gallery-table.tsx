@@ -69,7 +69,7 @@ export function GalleryTable({
       >
         <span>{label}</span>
         <ArrowUpDown
-          className={`h-3.5 w-3.5 ${isSorted ? 'text-teal-600 font-bold' : 'text-slate-400'}`}
+          className={`h-3.5 w-3.5 ${isSorted ? 'text-brand-600 font-bold' : 'text-slate-400'}`}
         />
       </button>
     );
@@ -116,7 +116,7 @@ export function GalleryTable({
               <tr
                 key={item.id}
                 className={`transition-colors hover:bg-slate-50/80 ${
-                  isSelected ? 'bg-teal-50/40' : ''
+                  isSelected ? 'bg-brand-50/40' : ''
                 }`}
               >
                 <td className="p-4">
@@ -136,7 +136,7 @@ export function GalleryTable({
                         type="button"
                         disabled={idx === 0}
                         onClick={() => onMoveOrder(item.id, 'up')}
-                        className="text-slate-400 hover:text-teal-600 disabled:opacity-30"
+                        className="text-slate-400 hover:text-brand-600 disabled:opacity-30"
                         title="Move Up"
                       >
                         <MoveUp className="h-3 w-3" />
@@ -145,7 +145,7 @@ export function GalleryTable({
                         type="button"
                         disabled={idx === items.length - 1}
                         onClick={() => onMoveOrder(item.id, 'down')}
-                        className="text-slate-400 hover:text-teal-600 disabled:opacity-30"
+                        className="text-slate-400 hover:text-brand-600 disabled:opacity-30"
                         title="Move Down"
                       >
                         <MoveDown className="h-3 w-3" />
@@ -216,7 +216,7 @@ export function GalleryTable({
                     <button
                       type="button"
                       onClick={() => onEdit(item)}
-                      className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-teal-700"
+                      className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-brand-700"
                       title="Edit Item"
                     >
                       <Edit2 className="h-3.5 w-3.5" />

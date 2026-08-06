@@ -51,7 +51,7 @@ export function ContactFilters({ filters, onFilterChange, onReset, staff }: Cont
     <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
-          <Filter className="h-4 w-4 text-teal-600" />
+          <Filter className="h-4 w-4 text-brand-600" />
           <span>Filter & Search Messages</span>
         </div>
         {hasActiveFilters && (
@@ -86,7 +86,7 @@ export function ContactFilters({ filters, onFilterChange, onReset, staff }: Cont
           value={filters.isRead}
           aria-label="Filter by read status"
           onChange={(e) => onFilterChange({ ...filters, isRead: e.target.value })}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"
         >
           <option value="">All Messages</option>
           <option value="false">Unread Only</option>
@@ -98,7 +98,7 @@ export function ContactFilters({ filters, onFilterChange, onReset, staff }: Cont
           value={filters.assignedToId}
           aria-label="Filter by assignee"
           onChange={(e) => onFilterChange({ ...filters, assignedToId: e.target.value })}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"
         >
           <option value="">All Assignees</option>
           {staff.map((s) => (
@@ -115,7 +115,7 @@ export function ContactFilters({ filters, onFilterChange, onReset, staff }: Cont
             type="date"
             value={filters.dateFrom}
             onChange={(e) => onFilterChange({ ...filters, dateFrom: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"
             aria-label="Messages from date"
           />
           <span className="text-slate-400">—</span>
@@ -123,7 +123,7 @@ export function ContactFilters({ filters, onFilterChange, onReset, staff }: Cont
             type="date"
             value={filters.dateTo}
             onChange={(e) => onFilterChange({ ...filters, dateTo: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"
             aria-label="Messages to date"
           />
         </div>

@@ -85,7 +85,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md space-y-8">
         {/* Header Branding */}
         <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-700 text-white shadow-md shadow-teal-700/20">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-700 text-white shadow-md shadow-brand-700/20">
             <ShieldCheck className="h-8 w-8" />
           </div>
           <Heading as="h1" size="lg" className="mt-4 text-slate-900 font-bold tracking-tight">
@@ -135,7 +135,7 @@ export default function AdminLoginPage() {
                   className={`block w-full rounded-2xl border bg-slate-50 py-3 pl-10 pr-4 text-sm text-slate-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
                     validationErrors.email
                       ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
-                      : 'border-slate-200 focus:border-teal-600 focus:ring-teal-100'
+                      : 'border-slate-200 focus:border-brand-600 focus:ring-brand-100'
                   }`}
                   placeholder="admin@anasdental.com"
                 />
@@ -171,7 +171,7 @@ export default function AdminLoginPage() {
                   className={`block w-full rounded-2xl border bg-slate-50 py-3 pl-10 pr-12 text-sm text-slate-900 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
                     validationErrors.password
                       ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
-                      : 'border-slate-200 focus:border-teal-600 focus:ring-teal-100'
+                      : 'border-slate-200 focus:border-brand-600 focus:ring-brand-100'
                   }`}
                   placeholder="••••••••••••"
                 />
@@ -195,7 +195,7 @@ export default function AdminLoginPage() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full justify-center rounded-2xl bg-teal-700 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-700/25 hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:opacity-60"
+              className="w-full justify-center rounded-2xl bg-brand-700 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-700/25 hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 disabled:opacity-60"
             >
               {isLoading ? (
                 <span className="flex items-center gap-2">

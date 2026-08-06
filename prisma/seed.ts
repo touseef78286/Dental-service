@@ -51,7 +51,7 @@ async function main() {
       openTime: '09:00',
       closeTime: '19:00',
       slotDuration: 30,
-      workingDays: '[1,2,3,4,6]', // Mon–Sat  (0=Sun … 6=Sat)
+      workingDays: '[1,2,3,4,5,6]', // Mon–Sat  (0=Sun … 6=Sat)
     },
   });
 

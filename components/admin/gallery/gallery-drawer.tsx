@@ -123,7 +123,7 @@ export function GalleryDrawer({ item, open, onClose, onSave }: GalleryDrawerProp
           </label>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-teal-50 px-2.5 py-0.5 font-bold text-teal-800 text-[10px]">
+              <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-bold text-brand-800 text-[10px]">
                 {category || 'General'}
               </span>
               {isBeforeAfterCase && (
@@ -216,7 +216,7 @@ export function GalleryDrawer({ item, open, onClose, onSave }: GalleryDrawerProp
                 id="galleryCategory"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
               >
                 <option value="Cosmetic">Cosmetic Dentistry</option>
                 <option value="Implants">Dental Implants</option>
@@ -293,7 +293,7 @@ export function GalleryDrawer({ item, open, onClose, onSave }: GalleryDrawerProp
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder="Detailed treatment notes, patient outcome, and procedure duration..."
-              className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+              className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
             />
           </div>
 
@@ -326,7 +326,7 @@ export function GalleryDrawer({ item, open, onClose, onSave }: GalleryDrawerProp
                 id="galleryActiveToggle"
                 value={isActive ? 'true' : 'false'}
                 onChange={(e) => setIsActive(e.target.value === 'true')}
-                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
               >
                 <option value="true">Active (Published)</option>
                 <option value="false">Disabled (Hidden)</option>

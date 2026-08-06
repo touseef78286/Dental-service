@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { prisma } from '@lib/prisma';
 import { revalidateTag } from 'next/cache';
 import { PUBLIC_CONTENT_TAGS } from '@lib/public/public-content.service';
@@ -110,7 +111,7 @@ export async function updateExistingService(
     }
   }
 
-  const dataToUpdate: any = {};
+  const dataToUpdate: Prisma.DentalServiceUpdateInput = {};
   if (input.name !== undefined) dataToUpdate.name = input.name;
   if (slug !== undefined) dataToUpdate.slug = slug;
   if (input.description !== undefined) dataToUpdate.description = input.description;

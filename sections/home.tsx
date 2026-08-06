@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
   Accordion,
   FadeIn,
@@ -18,23 +19,15 @@ import {
   Text,
 } from '@components/ui';
 import { ServicesPreview } from '@components/public/services-preview';
-import {
-  ArrowRight,
-  Clock3,
-  HeartPulse,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from 'lucide-react';
 import { BookCta } from '@components/public/book-cta';
+import { CLINIC_HOURS_DEFAULT } from '@lib/clinic/clinic-hours';
+import { ArrowRight, Clock3, HeartPulse, MapPin, Phone, ShieldCheck, Sparkles } from 'lucide-react';
 
 const navItems = [
   { label: 'Services', href: '#services' },
   { label: 'Why us', href: '#why' },
   { label: 'Gallery', href: '#gallery' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -92,34 +85,7 @@ const faqs = [
   },
 ];
 
-const testimonials = [
-  {
-    quote:
-      'The care here is precise, calm, and deeply reassuring. I felt supported every step of the way.',
-    name: 'Ayesha K.',
-    role: 'New patient',
-  },
-  {
-    quote:
-      'A premium clinic atmosphere with a friendly, professional team. I recommend this clinic for family care.',
-    name: 'Hammad R.',
-    role: 'Family care',
-  },
-  {
-    quote:
-      'The booking process was smooth, and the consultation felt very personalized. Highly professional.',
-    name: 'Sara N.',
-    role: 'Cosmetic consultation',
-  },
-];
-
-const galleryItems = [
-  { label: 'Before', caption: 'Initial consultation styling' },
-  { label: 'After', caption: 'Polished smile result' },
-  { label: 'Detail', caption: 'Precise care close-up' },
-];
-
-const sections = ['services', 'why', 'gallery', 'testimonials', 'faq', 'contact'];
+const sections = ['services', 'why', 'gallery', 'faq', 'contact'];
 
 export default function HomePage() {
   const [activeSection, setActiveSection] = React.useState<string>('#services');
@@ -196,7 +162,7 @@ export default function HomePage() {
                     Clinic Hours
                   </Text>
                   <Text className="mt-3 text-lg font-semibold text-slate-950">
-                    Mon – Sat, 9am – 7pm
+                    {CLINIC_HOURS_DEFAULT.daysLabel}, {CLINIC_HOURS_DEFAULT.hoursLabel}
                   </Text>
                 </Card>
                 <Card className="rounded-[2rem] border-slate-200 bg-white p-6 shadow-soft">
@@ -353,9 +319,9 @@ export default function HomePage() {
                   </div>
                   <div className="space-y-4 rounded-[1.75rem] bg-slate-100 p-6">
                     <Text className="text-sm leading-7 text-slate-700">
-                      Profile details are currently a placeholder. This section is designed to
-                      showcase the doctor’s credentials, patient-centered philosophy, and clinic
-                      leadership once the final biography is available.
+                      Dr. Gillani leads Anas Dental Services with over 15 years of experience in
+                      restorative and cosmetic dentistry. His patient-first approach focuses on calm
+                      treatment experiences, clear guidance, and long-term oral wellness.
                     </Text>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="rounded-3xl bg-white p-4 shadow-sm">
@@ -365,10 +331,8 @@ export default function HomePage() {
                         <Text className="mt-2 text-3xl font-semibold text-brand">15+</Text>
                       </div>
                       <div className="rounded-3xl bg-white p-4 shadow-sm">
-                        <Text className="text-sm font-semibold text-slate-950">
-                          Patient loyalty
-                        </Text>
-                        <Text className="mt-2 text-3xl font-semibold text-brand">Premium care</Text>
+                        <Text className="text-sm font-semibold text-slate-950">Qualifications</Text>
+                        <Text className="mt-2 text-3xl font-semibold text-brand">BDS</Text>
                       </div>
                     </div>
                   </div>
@@ -382,65 +346,27 @@ export default function HomePage() {
       <Section className="py-16 lg:py-20" id="gallery">
         <Container size="xl">
           <FadeIn>
-            <SectionTitle
-              label="Smile gallery"
-              headline="Before and after previews built for thoughtful care"
-              description="These placeholders represent the type of refined outcomes patients can expect. Real patient images will be added later."
-            />
+            <Card className="overflow-hidden rounded-[2rem] border-brand-200 bg-brand/5 p-10 text-center shadow-soft">
+              <div className="mx-auto max-w-2xl">
+                <Text className="text-sm uppercase tracking-[0.3em] text-brand-soft">
+                  Clinic gallery
+                </Text>
+                <Heading as="h2" size="lg" className="mt-4 leading-tight">
+                  See the clinic atmosphere and real patient results
+                </Heading>
+                <Text className="mt-6 text-base leading-7 text-slate-700">
+                  Browse before-and-after previews and the calm, modern treatment environment at
+                  Anas Dental Services.
+                </Text>
+                <Link
+                  href="/gallery"
+                  className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-base font-medium text-white shadow-sm transition duration-200 hover:bg-brand-700"
+                >
+                  Visit the gallery <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Card>
           </FadeIn>
-          <Grid className="mt-12" columns="3" gap="lg">
-            {galleryItems.map((item) => (
-              <FadeIn key={item.label}>
-                <Card className="group overflow-hidden rounded-[2rem] border-slate-200 p-0 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                  <div className="relative aspect-[4/3] bg-slate-100 px-5 py-6">
-                    <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-slate-200 via-white to-slate-100" />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center">
-                      <Text className="text-lg font-semibold text-slate-950">
-                        {item.label} placeholder
-                      </Text>
-                      <Text className="text-sm text-slate-500">{item.caption}</Text>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/90 px-4 py-2 text-sm font-semibold text-brand transition group-hover:bg-brand group-hover:text-white">
-                        View gallery <ArrowRight className="h-4 w-4" />
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </FadeIn>
-            ))}
-          </Grid>
-        </Container>
-      </Section>
-
-      <Section className="bg-white py-16 lg:py-20" id="testimonials">
-        <Container size="xl">
-          <FadeIn>
-            <SectionTitle
-              label="Patient testimonials"
-              headline="Patient feedback is shown here as placeholder content"
-              description="Real stories will be added after review. These previews show the tone and structure of testimonial presentation."
-            />
-          </FadeIn>
-          <Grid className="mt-12" columns="3" gap="lg">
-            {testimonials.map((item) => (
-              <FadeIn key={item.name}>
-                <Card className="rounded-[2rem] border-slate-200 p-8 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <div className="flex items-center gap-3">
-                    <Avatar alt={item.name} fallback={item.name} size="md" />
-                    <div>
-                      <div className="flex items-center gap-1 text-amber-500">
-                        {[...Array(5)].map((_, index) => (
-                          <Star key={index} className="h-4 w-4" />
-                        ))}
-                      </div>
-                      <p className="mt-3 text-sm font-semibold text-slate-950">{item.name}</p>
-                      <Text className="text-sm text-slate-500">{item.role}</Text>
-                    </div>
-                  </div>
-                  <Text className="mt-6 text-lg leading-8 text-slate-950">“{item.quote}”</Text>
-                </Card>
-              </FadeIn>
-            ))}
-          </Grid>
         </Container>
       </Section>
 
@@ -481,9 +407,9 @@ export default function HomePage() {
         <Container size="xl">
           <FadeIn>
             <SectionTitle
-              label="FAQ preview"
+              label="FAQ"
               headline="Common patient questions with clear, simple answers"
-              description="These starter entries are placeholders to guide future FAQ content specific to clinic policies and treatments."
+              description="Everything you need to know about appointments, treatments, and clinic policies."
             />
           </FadeIn>
           <FadeIn className="mt-12">
@@ -514,18 +440,19 @@ export default function HomePage() {
                     Your private dental clinic near Retti Gun Road, Lahore.
                   </Heading>
                   <Text className="text-base leading-7 text-slate-600">
-                    The clinic address is shown here with a placeholder map view. A final Google
-                    Maps embed or directions link will be added once the clinic listing is
-                    confirmed.
+                    Visit us near KM Boys &amp; Girls Hostel on Retti Gun Road, Lahore. Call ahead
+                    or send a message, and our team will help you choose the best appointment time.
                   </Text>
                   <div className="mt-6 space-y-3 rounded-[1.75rem] border border-slate-200 bg-white p-6">
                     <div className="flex items-center gap-3 text-slate-700">
                       <MapPin className="h-5 w-5 text-brand" />
-                      <span>Near KM Boys & Girls Hostel, Retti Gun Road, Lahore</span>
+                      <span>Near KM Boys &amp; Girls Hostel, Retti Gun Road, Lahore</span>
                     </div>
                     <div className="flex items-center gap-3 text-slate-700">
                       <Clock3 className="h-5 w-5 text-brand" />
-                      <span>Mon – Sat, 9am – 7pm</span>
+                      <span>
+                        {CLINIC_HOURS_DEFAULT.daysLabel}, {CLINIC_HOURS_DEFAULT.hoursLabel}
+                      </span>
                     </div>
                     <div className="flex items-center gap-3 text-slate-700">
                       <Phone className="h-5 w-5 text-brand" />
@@ -537,15 +464,20 @@ export default function HomePage() {
             </FadeIn>
             <FadeIn>
               <Card className="rounded-[2rem] border-slate-200 p-8">
-                <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-slate-200">
-                  <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center text-slate-600">
-                    <MapPin className="h-10 w-10" />
-                    <p className="text-lg font-semibold text-slate-950">Map preview placeholder</p>
-                    <p className="text-sm leading-6">
-                      A final Google Maps embed or directions link will be added after the clinic
-                      listing is confirmed.
-                    </p>
-                  </div>
+                <div className="flex flex-col items-center justify-center gap-4 rounded-[1.75rem] bg-slate-50 p-10 text-center">
+                  <MapPin className="h-10 w-10 text-brand" />
+                  <p className="text-lg font-semibold text-slate-950">Visit the clinic</p>
+                  <p className="text-sm leading-6 text-slate-600">
+                    Near KM Boys &amp; Girls Hostel, Retti Gun Road, Lahore
+                  </p>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=KM+Boys+%26+Girls+Hostel+Retti+Gun+Road+Lahore"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-medium text-white shadow-sm transition duration-200 hover:bg-brand-700"
+                  >
+                    Get directions <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
               </Card>
             </FadeIn>
@@ -591,8 +523,7 @@ export default function HomePage() {
             className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500"
             suppressHydrationWarning
           >
-            © {new Date().getFullYear()} Anas Dental Services. All placeholder content is clearly
-            marked for future refinement.
+            © {new Date().getFullYear()} Anas Dental Services. All rights reserved.
           </div>
         </Container>
       </footer>

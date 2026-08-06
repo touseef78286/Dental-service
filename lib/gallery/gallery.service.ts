@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { prisma } from '@lib/prisma';
 import { revalidateTag } from 'next/cache';
 import { PUBLIC_CONTENT_TAGS } from '@lib/public/public-content.service';
@@ -86,7 +87,7 @@ export async function updateExistingGalleryItem(
     throw new NotFoundError('Gallery item not found.');
   }
 
-  const dataToUpdate: any = {};
+  const dataToUpdate: Prisma.GalleryItemUpdateInput = {};
   if (input.title !== undefined) dataToUpdate.title = input.title;
   if (input.category !== undefined) dataToUpdate.category = input.category;
   if (input.imageUrl !== undefined) dataToUpdate.imageUrl = input.imageUrl;

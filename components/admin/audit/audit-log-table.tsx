@@ -41,7 +41,7 @@ export function getActionBadgeClass(action: string): string {
     return 'border bg-pink-50 text-pink-800 border-pink-200';
   }
   if (action.startsWith('CONTACT_MESSAGE')) {
-    return 'border bg-teal-50 text-teal-800 border-teal-200';
+    return 'border bg-brand-50 text-brand-800 border-brand-200';
   }
   if (action.startsWith('CLINIC')) {
     return 'border bg-amber-50 text-amber-800 border-amber-200';
@@ -72,11 +72,11 @@ export function AuditLogTable({
         <button
           type="button"
           onClick={() => onToggleSort(column)}
-          className="flex items-center gap-1 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 rounded"
+          className="flex items-center gap-1 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 rounded"
         >
           <span>{label}</span>
           <ArrowUpDown
-            className={`h-3.5 w-3.5 ${isSorted ? 'text-teal-600 font-bold' : 'text-slate-400'}`}
+            className={`h-3.5 w-3.5 ${isSorted ? 'text-brand-600 font-bold' : 'text-slate-400'}`}
           />
         </button>
       </th>
@@ -114,7 +114,7 @@ export function AuditLogTable({
                 </td>
                 <td className="p-4">
                   <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800 font-bold text-xs uppercase">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800 font-bold text-xs uppercase">
                       {(item.actorName || item.email || '?').slice(0, 2)}
                     </div>
                     <div className="min-w-0">
@@ -141,7 +141,7 @@ export function AuditLogTable({
                 </td>
                 <td className="p-4">
                   <div className="flex items-center gap-1.5 font-medium text-slate-900">
-                    <Clock className="h-3.5 w-3.5 text-teal-600" />
+                    <Clock className="h-3.5 w-3.5 text-brand-600" />
                     <span>{pkt.date}</span>
                   </div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{pkt.time} (PKT)</div>
@@ -150,7 +150,7 @@ export function AuditLogTable({
                   <button
                     type="button"
                     onClick={() => onViewDetails(item)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>View</span>

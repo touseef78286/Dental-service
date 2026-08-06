@@ -42,7 +42,7 @@ export function AdminSidebar({ onItemClick, role }: AdminSidebarProps) {
     <aside className="flex h-full flex-col bg-slate-900 text-white w-64 border-r border-slate-800">
       {/* Brand Header */}
       <div className="flex h-16 items-center gap-3 px-6 border-b border-slate-800">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500 text-slate-950 shadow-md">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-slate-950 shadow-md">
           <ShieldCheck className="h-5 w-5" />
         </div>
         <div>
@@ -65,7 +65,7 @@ export function AdminSidebar({ onItemClick, role }: AdminSidebarProps) {
               onClick={onItemClick}
               className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors min-h-[44px] ${
                 isActive
-                  ? 'bg-teal-600 text-white shadow-sm'
+                  ? 'bg-brand-600 text-white shadow-sm'
                   : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
               }`}
             >

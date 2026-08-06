@@ -242,12 +242,12 @@ export default async function DoctorsPage() {
           </Card>
           {doctors.length <= 1 ? (
             <Card className="rounded-[2rem] border-slate-200 p-8 shadow-soft">
-              <p className="text-sm uppercase tracking-[0.3em] text-brand-soft">Placeholder</p>
+              <p className="text-sm uppercase tracking-[0.3em] text-brand-soft">Our team</p>
               <Heading as="h2" size="md" className="mt-4 text-slate-950">
-                More team profiles coming soon
+                Meet the full care team soon
               </Heading>
               <Text className="mt-4 text-sm leading-7 text-slate-600">
-                Additional provider profiles and team details will be added once they are available.
+                Additional provider profiles and team details will be listed as the clinic grows.
               </Text>
             </Card>
           ) : (

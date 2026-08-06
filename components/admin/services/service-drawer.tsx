@@ -119,9 +119,9 @@ export function ServiceDrawer({ service, open, onClose, onSave }: ServiceDrawerP
         )}
 
         {/* Live Preview Card */}
-        <div className="space-y-2 rounded-2xl border border-teal-200 bg-teal-50/40 p-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-            <Sparkles className="h-3.5 w-3.5 text-teal-600" />
+        <div className="space-y-2 rounded-2xl border border-brand-200 bg-brand-50/40 p-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-800">
+            <Sparkles className="h-3.5 w-3.5 text-brand-600" />
             <span>Booking Wizard Card Preview</span>
           </div>
           <div className="rounded-xl bg-white p-4 border border-slate-200 shadow-sm space-y-2">
@@ -143,7 +143,7 @@ export function ServiceDrawer({ service, open, onClose, onSave }: ServiceDrawerP
             </p>
             <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
               <div className="flex items-center gap-1 text-slate-600">
-                <Clock className="h-3.5 w-3.5 text-teal-600" />
+                <Clock className="h-3.5 w-3.5 text-brand-600" />
                 <span>{duration} mins</span>
               </div>
               <div className="flex items-center gap-1 font-bold text-slate-900">
@@ -200,7 +200,7 @@ export function ServiceDrawer({ service, open, onClose, onSave }: ServiceDrawerP
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Detailed description of the dental service..."
-              className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+              className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
             />
           </div>
 
@@ -273,7 +273,7 @@ export function ServiceDrawer({ service, open, onClose, onSave }: ServiceDrawerP
                 id="serviceActiveToggle"
                 value={isActive ? 'true' : 'false'}
                 onChange={(e) => setIsActive(e.target.value === 'true')}
-                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
               >
                 <option value="true">Active (Visible in Booking)</option>
                 <option value="false">Disabled (Soft Deactivated)</option>

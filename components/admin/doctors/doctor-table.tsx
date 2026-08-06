@@ -61,7 +61,7 @@ export function DoctorTable({
       >
         <span>{label}</span>
         <ArrowUpDown
-          className={`h-3.5 w-3.5 ${isSorted ? 'text-teal-600 font-bold' : 'text-slate-400'}`}
+          className={`h-3.5 w-3.5 ${isSorted ? 'text-brand-600 font-bold' : 'text-slate-400'}`}
         />
       </button>
     );
@@ -110,7 +110,7 @@ export function DoctorTable({
               <tr
                 key={item.id}
                 className={`transition-colors hover:bg-slate-50/80 ${
-                  isSelected ? 'bg-teal-50/40' : ''
+                  isSelected ? 'bg-brand-50/40' : ''
                 }`}
               >
                 <td className="p-4">
@@ -130,7 +130,7 @@ export function DoctorTable({
                         type="button"
                         disabled={idx === 0}
                         onClick={() => onMoveOrder(item.id, 'up')}
-                        className="text-slate-400 hover:text-teal-600 disabled:opacity-30"
+                        className="text-slate-400 hover:text-brand-600 disabled:opacity-30"
                         title="Move Up"
                       >
                         <MoveUp className="h-3 w-3" />
@@ -139,7 +139,7 @@ export function DoctorTable({
                         type="button"
                         disabled={idx === items.length - 1}
                         onClick={() => onMoveOrder(item.id, 'down')}
-                        className="text-slate-400 hover:text-teal-600 disabled:opacity-30"
+                        className="text-slate-400 hover:text-brand-600 disabled:opacity-30"
                         title="Move Down"
                       >
                         <MoveDown className="h-3 w-3" />
@@ -149,7 +149,7 @@ export function DoctorTable({
                 </td>
                 <td className="p-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-800 font-bold text-xs uppercase">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800 font-bold text-xs uppercase">
                       {item.name.slice(0, 2)}
                     </div>
                     <div>
@@ -199,7 +199,7 @@ export function DoctorTable({
                     <button
                       type="button"
                       onClick={() => onEdit(item)}
-                      className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-teal-700"
+                      className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-brand-700"
                       title="Edit Profile"
                     >
                       <Edit2 className="h-3.5 w-3.5" />

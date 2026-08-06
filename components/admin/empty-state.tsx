@@ -23,7 +23,7 @@ export function AdminEmptyState({
 }: AdminEmptyStateProps) {
   return (
     <Card className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
         <Icon className="h-8 w-8" />
       </div>
 

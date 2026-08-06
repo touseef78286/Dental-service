@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { CLINIC_HOURS_FALLBACK, workingDayJsonLd } from '@lib/clinic/clinic-hours';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://anasdentalservices.com'),
@@ -37,20 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressLocality: 'Lahore',
       addressCountry: 'PK',
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '10:00',
-        closes: '20:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Saturday'],
-        opens: '10:00',
-        closes: '16:00',
-      },
-    ],
+    openingHoursSpecification: workingDayJsonLd(CLINIC_HOURS_FALLBACK),
   };
 
   return (

@@ -22,7 +22,7 @@ export function BulkActionBar({
 
   return (
     <div className="fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 items-center gap-4 rounded-2xl bg-slate-900 px-6 py-3 text-white shadow-2xl shadow-slate-950/40 border border-slate-800 animate-in fade-in slide-in-from-bottom-4">
-      <span className="text-xs font-semibold text-teal-400">{selectedCount} selected</span>
+      <span className="text-xs font-semibold text-brand-400">{selectedCount} selected</span>
       <div className="h-4 w-px bg-slate-700" />
       <div className="flex items-center gap-2">
         <Button

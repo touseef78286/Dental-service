@@ -128,7 +128,7 @@ export function DoctorDrawer({ doctor, open, onClose, onSave }: DoctorDrawerProp
 
         {/* Profile Card Header */}
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-600 text-white font-bold text-base uppercase">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white font-bold text-base uppercase">
             {name ? name.slice(0, 2) : <UserCheck className="h-6 w-6" />}
           </div>
           <div>
@@ -184,7 +184,7 @@ export function DoctorDrawer({ doctor, open, onClose, onSave }: DoctorDrawerProp
                 id="doctorRole"
                 value={role}
                 onChange={(e) => setRole(e.target.value as Role)}
-                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
               >
                 <option value={Role.DOCTOR}>DOCTOR (Clinical Staff)</option>
                 <option value={Role.ADMIN}>ADMIN (Full Admin Portal Access)</option>
@@ -276,7 +276,7 @@ export function DoctorDrawer({ doctor, open, onClose, onSave }: DoctorDrawerProp
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Professional summary, medical background, and patient care philosophy..."
-              className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+              className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
             />
           </div>
 
@@ -309,7 +309,7 @@ export function DoctorDrawer({ doctor, open, onClose, onSave }: DoctorDrawerProp
                 id="doctorActiveToggle"
                 value={isActive ? 'true' : 'false'}
                 onChange={(e) => setIsActive(e.target.value === 'true')}
-                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600"
+                className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"
               >
                 <option value="true">Active (Visible on Website)</option>
                 <option value="false">Disabled (Soft Deactivated)</option>

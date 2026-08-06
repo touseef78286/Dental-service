@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { prisma } from '@lib/prisma';
 import { hashPassword } from '@lib/auth/password';
 import { revalidateTag } from 'next/cache';
@@ -104,7 +105,7 @@ export async function updateExistingDoctor(
     }
   }
 
-  const userDataToUpdate: any = {};
+  const userDataToUpdate: Prisma.UserUpdateInput = {};
   if (input.name !== undefined) userDataToUpdate.name = input.name;
   if (input.email !== undefined) userDataToUpdate.email = input.email;
   if (input.role !== undefined) userDataToUpdate.role = input.role;

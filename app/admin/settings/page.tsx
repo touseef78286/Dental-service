@@ -153,7 +153,7 @@ export default function AdminSettingsPage() {
           onClick={() => setActiveTab('hours')}
           className={`flex items-center gap-2 border-b-2 px-5 py-3 font-semibold transition-colors ${
             activeTab === 'hours'
-              ? 'border-teal-600 text-teal-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -165,7 +165,7 @@ export default function AdminSettingsPage() {
           onClick={() => setActiveTab('holidays')}
           className={`flex items-center gap-2 border-b-2 px-5 py-3 font-semibold transition-colors ${
             activeTab === 'holidays'
-              ? 'border-teal-600 text-teal-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -177,7 +177,7 @@ export default function AdminSettingsPage() {
           onClick={() => setActiveTab('info')}
           className={`flex items-center gap-2 border-b-2 px-5 py-3 font-semibold transition-colors ${
             activeTab === 'info'
-              ? 'border-teal-600 text-teal-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-900'
           }`}
         >
@@ -218,7 +218,7 @@ export default function AdminSettingsPage() {
 
               <div className="space-y-4">
                 <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-slate-400 text-[11px]">
-                  <Building2 className="h-4 w-4 text-teal-600" />
+                  <Building2 className="h-4 w-4 text-brand-600" />
                   <span>Public Clinic Information</span>
                 </div>
 

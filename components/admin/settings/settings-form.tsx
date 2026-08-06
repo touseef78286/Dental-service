@@ -32,7 +32,7 @@ export function SettingsForm({ initialSettings, onSave }: SettingsFormProps) {
   const [openTime, setOpenTime] = useState('09:00');
   const [closeTime, setCloseTime] = useState('19:00');
   const [slotDuration, setSlotDuration] = useState(30);
-  const [workingDays, setWorkingDays] = useState<number[]>([1, 2, 3, 4, 6]);
+  const [workingDays, setWorkingDays] = useState<number[]>([1, 2, 3, 4, 5, 6]);
 
   const [isSaving, setIsSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -96,7 +96,7 @@ export function SettingsForm({ initialSettings, onSave }: SettingsFormProps) {
 
       <div className="space-y-4">
         <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-slate-400 text-[11px]">
-          <Clock className="h-4 w-4 text-teal-600" />
+          <Clock className="h-4 w-4 text-brand-600" />
           <span>Operating Hours (PKT Time Zone)</span>
         </div>
 
@@ -152,7 +152,7 @@ export function SettingsForm({ initialSettings, onSave }: SettingsFormProps) {
 
       <div className="space-y-3 pt-2 border-t border-slate-100">
         <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-slate-400 text-[11px]">
-          <Calendar className="h-4 w-4 text-teal-600" />
+          <Calendar className="h-4 w-4 text-brand-600" />
           <span>Weekly Working Days</span>
         </div>
 
@@ -166,7 +166,7 @@ export function SettingsForm({ initialSettings, onSave }: SettingsFormProps) {
                 onClick={() => toggleDay(day.id)}
                 className={`rounded-xl px-4 py-2 font-semibold text-xs transition-all ${
                   isSelected
-                    ? 'bg-teal-600 text-white shadow-sm ring-2 ring-teal-600'
+                    ? 'bg-brand-600 text-white shadow-sm ring-2 ring-brand-600'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >

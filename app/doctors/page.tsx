@@ -14,7 +14,7 @@ import { getActiveDoctors } from '@lib/public/public-content.service';
 import type { PublicDoctorDTO } from '@lib/public/public-content.dtos';
 
 export const metadata: Metadata = {
-  title: 'Our Doctors | Anas Dental Services',
+  title: 'Our Doctors',
   description:
     'Meet the expert team of dentists at Anas Dental Services, dedicated to providing you with the best oral healthcare.',
   alternates: { canonical: '/doctors' },

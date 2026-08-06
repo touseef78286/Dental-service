@@ -16,6 +16,7 @@ yarn-error.log*
 
 # Environment
 .env*
+!.env.example
 
 # Build output
 build

@@ -12,7 +12,7 @@ import { ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Us | Anas Dental Services',
+  title: 'About Us',
   description:
     'Learn more about Anas Dental Services, our experienced team of doctors, and our commitment to premium dental care in Lahore.',
   alternates: { canonical: '/about' },

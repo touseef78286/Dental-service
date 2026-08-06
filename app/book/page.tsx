@@ -9,7 +9,7 @@ import { SiteHeader } from '@components/ui/site-header';
 import { SiteFooter } from '@components/ui/site-footer';
 
 export const metadata: Metadata = {
-  title: 'Book Appointment | Anas Dental Services',
+  title: 'Book Appointment',
   description: 'Book your dental appointment online at Anas Dental Services.',
   alternates: { canonical: '/book' },
 };

@@ -1,5 +1,23 @@
 # Anas Dental Services — Complete Project Documentation
 
+> **🔗 Live Demo:** [https://dental-clinic-service-beta.vercel.app](https://dental-clinic-service-beta.vercel.app)
+> **🏥 Health Check:** `https://dental-clinic-service-beta.vercel.app/api/health`
+
+---
+
+## 📸 Screenshots
+
+> Live screenshots can be captured from the [production deployment](https://dental-clinic-service-beta.vercel.app).
+
+| Area                   | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| **Home**               | Hero, services preview, clinic info                         |
+| **Booking Wizard**     | Multi-step service → date/time → patient → review → success |
+| **Admin Dashboard**    | Live appointment/service/message stats                      |
+| **Admin Appointments** | Filterable, sortable, paginated table + detail drawer       |
+
+_Note: Add static screenshots to this section before publishing a public release._
+
 ---
 
 ## 📋 Project Overview

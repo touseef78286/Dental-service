@@ -10,7 +10,7 @@ import { GalleryGrid } from '@components/public/gallery-grid';
 import { getActiveGalleryItems } from '@lib/public/public-content.service';
 
 export const metadata: Metadata = {
-  title: 'Gallery | Anas Dental Services',
+  title: 'Gallery',
   description:
     'A preview of the clinic atmosphere and patient care experience at Anas Dental Services.',
   alternates: { canonical: '/gallery' },

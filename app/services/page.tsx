@@ -21,7 +21,7 @@ import { getActiveServices } from '@lib/public/public-content.service';
 import type { PublicServiceDTO } from '@lib/public/public-content.dtos';
 
 export const metadata: Metadata = {
-  title: 'Dental Services | Anas Dental Services',
+  title: 'Dental Services',
   description:
     'Explore our comprehensive range of dental services including cosmetic dentistry, orthodontics, implants, and routine care.',
   alternates: { canonical: '/services' },

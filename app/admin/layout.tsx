@@ -3,7 +3,7 @@ import { AdminLayout } from '@components/admin/admin-layout';
 import { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'Admin Portal | Anas Dental Services',
+  title: 'Admin Portal',
   description: 'Administrative portal for Anas Dental Services clinic management.',
 };
 

@@ -58,7 +58,7 @@ export function StepPatient({ initialData, onSubmit, onBack }: StepPatientProps)
         <div className="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
           <Input
             label="Full Name"
-            placeholder="John Doe"
+            placeholder="Dr.Zenith"
             {...register('name')}
             error={errors.name?.message}
             autoFocus
@@ -68,7 +68,7 @@ export function StepPatient({ initialData, onSubmit, onBack }: StepPatientProps)
             <Input
               label="Email Address"
               type="email"
-              placeholder="john@example.com"
+              placeholder="zenith@anasdental.com"
               {...register('email')}
               error={errors.email?.message}
             />
